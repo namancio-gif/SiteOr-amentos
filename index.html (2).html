@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrediTech Industrial | Diagnósticos Preditivos e Kits de Manutenção</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Three.js & OrbitControls (para Visualização 3D Interativa) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#0a101d',
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155',
+                        },
+                        electric: {
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                        },
+                        accent: {
+                            500: '#f97316',
+                            600: '#ea580c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Efeito de grade sutil para o Hero */
+        .bg-grid-pattern {
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950">
+
+    <!-- Banner de Aviso de Prévia -->
+    <div class="bg-slate-950 text-slate-400 text-xs py-2 px-4 text-center border-b border-slate-800/80">
+        <i class="fa-solid fa-circle-info text-cyan-400 mr-1.5"></i>
+        <span>Prévia visual demonstrativa — hardware, kits e telemetria alinhados ao ecossistema de monitoramento preditivo de motores.</span>
+    </div>
+
+    <!-- Header / Navegação -->
+    <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo (Mantendo PrediTech Industrial) -->
+                <a href="#inicio" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-wave-square text-slate-950 text-lg"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block text-lg font-extrabold tracking-tight text-white">Predi<span class="text-cyan-400">Tech</span></span>
+                        <span class="block text-[10px] font-semibold uppercase tracking-widest text-slate-400">Industrial</span>
+                    </div>
+                </a>
+
+                <!-- Links Desktop -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+                    <a href="#inicio" class="hover:text-cyan-400 transition-colors">Início</a>
+                    <a href="#simulacao-3d" class="hover:text-cyan-400 transition-colors">Simulação 3D</a>
+                    <a href="#produtos" class="hover:text-cyan-400 transition-colors">Hardware & Sensores</a>
+                    <a href="#kits" class="hover:text-cyan-400 transition-colors">Kits por Motor</a>
+                    <a href="#integracao" class="hover:text-cyan-400 transition-colors">Integração App</a>
+                    <a href="#contato" class="hover:text-cyan-400 transition-colors">Contato</a>
+                </nav>
+
+                <!-- Botão do Carrinho de Orçamento -->
+                <div class="flex items-center gap-3">
+                    <button id="open-cart-btn" class="relative flex items-center gap-2 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-all active:scale-95">
+                        <i class="fa-solid fa-clipboard-list text-cyan-400"></i>
+                        <span class="hidden sm:inline">Orçamento</span>
+                        <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold text-slate-950 bg-cyan-400 rounded-full">0</span>
+                    </button>
+                    <!-- Botão Menu Mobile -->
+                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 py-4 space-y-2 text-sm font-medium">
+            <a href="#inicio" class="block py-2 text-slate-200 hover:text-cyan-400">Início</a>
+            <a href="#simulacao-3d" class="block py-2 text-slate-200 hover:text-cyan-400">Simulação 3D</a>
+            <a href="#produtos" class="block py-2 text-slate-200 hover:text-cyan-400">Hardware & Sensores</a>
+            <a href="#kits" class="block py-2 text-slate-200 hover:text-cyan-400">Kits por Motor</a>
+            <a href="#integracao" class="block py-2 text-slate-200 hover:text-cyan-400">Integração App</a>
+            <a href="#contato" class="block py-2 text-slate-200 hover:text-cyan-400">Contato</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative bg-slate-950 text-white overflow-hidden border-b border-slate-800/80">
+        <div class="absolute inset-0 bg-grid-pattern pointer-events-none opacity-80"></div>
+        <div class="absolute top-0 right-0 -mt-24 -mr-24 w-[28rem] h-[28rem] bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -mb-24 -ml-24 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-22 lg:py-24">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 text-xs font-semibold text-cyan-400">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        ESP32-S3 • FFT 1600 Hz (SPI) • MQTT / JSON em Tempo Real
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        Monitoramento Preditivo e <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-400 to-emerald-400">Diagnóstico Assistido</span> de Motores
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+                        Hardware industrial modular com <strong class="text-white">cruzamento em tempo real de sinais elétricos, mecânicos e térmicos</strong>, cálculo RMS e FFT embarcada a 1600 Hz via SPI, conectado diretamente ao fluxo de <strong class="text-white">Guided Troubleshooting</strong> via MQTT e JSON.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <a href="#produtos" class="inline-flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-7 py-3.5 rounded-xl shadow-lg shadow-cyan-500/20 transition-all active:scale-95">
+                            <i class="fa-solid fa-microchip"></i>
+                            Ver Catálogo
+                        </a>
+                        <a href="#kits" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-semibold px-7 py-3.5 rounded-xl transition-all active:scale-95">
+                            <i class="fa-solid fa-boxes-stacked text-emerald-400"></i>
+                            Acessar Kits Industriais
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card Visual Estilo Dashboard IoT -->
+                <div class="lg:col-span-5">
+                    <div class="bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl p-6 shadow-2xl">
+                        <div class="flex items-center justify-between mb-5 pb-4 border-b border-slate-800">
+                            <div>
+                                <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Telemetria MQTT • Nó #01</p>
+                                <p class="text-base font-bold text-white mt-0.5">Motor Trifásico Principal 7.5 CV</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                                <i class="fa-solid fa-circle-check mr-1"></i> Normal
+                            </span>
+                        </div>
+
+                        <!-- Correntes R/S/T -->
+                        <div class="grid grid-cols-3 gap-2.5 mb-4">
+                            <div class="bg-slate-950/90 rounded-xl p-3 border border-slate-800">
+                                <p class="text-[10px] font-semibold text-slate-400 uppercase">Fase R</p>
+                                <p class="text-lg font-extrabold text-cyan-400 mt-0.5">11.4 <span class="text-[10px] text-slate-500 font-normal">A</span></p>
+                            </div>
+                            <div class="bg-slate-950/90 rounded-xl p-3 border border-slate-800">
+                                <p class="text-[10px] font-semibold text-slate-400 uppercase">Fase S</p>
+                                <p class="text-lg font-extrabold text-cyan-400 mt-0.5">11.2 <span class="text-[10px] text-slate-500 font-normal">A</span></p>
+                            </div>
+                            <div class="bg-slate-950/90 rounded-xl p-3 border border-slate-800">
+                                <p class="text-[10px] font-semibold text-slate-400 uppercase">Fase T</p>
+                                <p class="text-lg font-extrabold text-cyan-400 mt-0.5">11.5 <span class="text-[10px] text-slate-500 font-normal">A</span></p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 mb-5">
+                            <div class="bg-slate-950/90 rounded-xl p-3.5 border border-slate-800">
+                                <div class="flex items-center gap-1.5 text-slate-400 text-[11px] mb-1">
+                                    <i class="fa-solid fa-wave-square text-amber-400"></i> Vibração RMS
+                                </div>
+                                <p class="text-xl font-extrabold text-white">1.82 <span class="text-xs font-normal text-slate-400">mm/s</span></p>
+                                <p class="text-[10px] text-emerald-400 mt-0.5">Pico 1X (~30 Hz) estável</p>
+                            </div>
+                            <div class="bg-slate-950/90 rounded-xl p-3.5 border border-slate-800">
+                                <div class="flex items-center gap-1.5 text-slate-400 text-[11px] mb-1">
+                                    <i class="fa-solid fa-temperature-three-quarters text-emerald-400"></i> Carcaça (DS18B20)
+                                </div>
+                                <p class="text-xl font-extrabold text-white">54.2 <span class="text-xs font-normal text-slate-400">°C</span></p>
+                                <p class="text-[10px] text-slate-400 mt-0.5">Tensão: <span class="text-white font-semibold">221.4 V</span></p>
+                            </div>
+                        </div>
+
+                        <!-- Gráfico FFT decorativo -->
+                        <div class="bg-slate-950/90 rounded-xl p-3.5 border border-slate-800">
+                            <div class="flex justify-between text-[11px] text-slate-400 mb-2">
+                                <span>Espectro FFT Embarcado (1600 Hz)</span>
+                                <span class="text-cyan-400 font-semibold">SPI • ADXL345</span>
+                            </div>
+                            <svg viewBox="0 0 300 54" class="w-full h-12 overflow-visible">
+                                <defs>
+                                    <linearGradient id="fftGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#22d3ee;stop-opacity:0.35" />
+                                        <stop offset="100%" style="stop-color:#22d3ee;stop-opacity:0" />
+                                    </linearGradient>
+                                </defs>
+                                <path d="M0,46 L20,44 L36,14 L46,45 L72,44 L88,28 L98,45 L125,45 L142,36 L156,18 L168,45 L198,44 L214,34 L228,45 L260,46 L282,41 L300,45 L300,54 L0,54 Z" fill="url(#fftGrad)"></path>
+                                <path d="M0,46 L20,44 L36,14 L46,45 L72,44 L88,28 L98,45 L125,45 L142,36 L156,18 L168,45 L198,44 L214,34 L228,45 L260,46 L282,41 L300,45" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linejoin="round"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visualização 3D Interativa — Produto & Aplicação na Máquina -->
+    <section id="simulacao-3d" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-slate-800/80">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Experiência Interativa WebGL</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-1">Visualização 3D Interativa — Produto & Aplicação na Máquina</h2>
+                <p class="text-slate-400 mt-2 max-w-3xl">Explore a engenharia interna do nó <strong class="text-white">PrediTech Industrial</strong> ou veja os sensores instalados diretamente em um motor elétrico trifásico. Arraste para girar, use o scroll para dar zoom e teste os cenários de falha.</p>
+            </div>
+            <!-- Abas de Modo 3D -->
+            <div class="inline-flex p-1.5 rounded-2xl bg-slate-900 border border-slate-800 self-start lg:self-auto shrink-0">
+                <button id="tab-3d-node" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-cyan-500 text-slate-950 shadow-sm">
+                    <i class="fa-solid fa-cube mr-1.5"></i> Produto Individual
+                </button>
+                <button id="tab-3d-machine" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-industry mr-1.5"></i> Aplicado na Máquina
+                </button>
+            </div>
+        </div>
+
+        <!-- Viewport 3D Principal -->
+        <div class="relative rounded-3xl overflow-hidden border border-slate-800 bg-slate-950 shadow-2xl shadow-cyan-500/5">
+            <!-- Barra Superior de Controles -->
+            <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 bg-slate-900/90 border-b border-slate-800 backdrop-blur-md">
+                <div id="controls-node-bar" class="flex flex-wrap items-center gap-2">
+                    <button id="btn-toggle-explode" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-cyan-400 transition-all active:scale-95">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>Explodir Vista</span>
+                    </button>
+                    <span class="hidden sm:inline-block text-xs text-slate-400 ml-2">
+                        <i class="fa-solid fa-circle-info text-cyan-400 mr-1"></i> Veja o ESP32-S3, ZMPT101B, bornes e sensores externos
+                    </span>
+                </div>
+
+                <div id="controls-machine-bar" class="hidden flex-wrap items-center gap-2">
+                    <button data-scenario="normal" class="scenario-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-emerald-500/20 text-emerald-400 border border-emerald-500/50">
+                        Operação Normal
+                    </button>
+                    <button data-scenario="vibration" class="scenario-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-slate-800 text-slate-300 border border-slate-700 hover:border-amber-400 hover:text-amber-400">
+                        Desbalanceamento / Vibração
+                    </button>
+                    <button data-scenario="overheat" class="scenario-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-slate-800 text-slate-300 border border-slate-700 hover:border-red-400 hover:text-red-400">
+                        Superaquecimento
+                    </button>
+                    <button data-scenario="overload" class="scenario-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-slate-800 text-slate-300 border border-slate-700 hover:border-orange-400 hover:text-orange-400">
+                        Sobrecarga / Falta de Fase
+                    </button>
+                </div>
+
+                <button id="btn-reset-camera" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition-all active:scale-95">
+                    <i class="fa-solid fa-rotate-left"></i> Resetar Câmera
+                </button>
+            </div>
+
+            <!-- Container do Canvas WebGL -->
+            <div id="three-viewport" class="relative w-full h-[460px] sm:h-[520px] lg:h-[560px] bg-gradient-to-b from-slate-950 via-slate-900/80 to-slate-950 cursor-grab active:cursor-grabbing">
+                <!-- Fallback caso WebGL não esteja disponível -->
+                <div id="webgl-fallback" class="hidden absolute inset-0 flex-col items-center justify-center p-8 text-center bg-slate-950 z-30">
+                    <i class="fa-solid fa-triangle-exclamation text-4xl text-amber-400 mb-3"></i>
+                    <h3 class="text-lg font-bold text-white">Visualização 3D indisponível neste dispositivo</h3>
+                    <p class="text-sm text-slate-400 max-w-md mt-2">Seu navegador ou dispositivo não suporta WebGL. Ainda assim, você pode explorar todas as especificações técnicas e os kits no catálogo abaixo.</p>
+                </div>
+
+                <!-- HUD Superior Esquerdo: Telemetria Simulada -->
+                <div class="pointer-events-none absolute top-4 left-4 z-10 w-60 sm:w-64 bg-slate-950/80 backdrop-blur-md border border-slate-700/80 rounded-2xl p-3.5 shadow-xl">
+                    <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-slate-800">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Telemetria Ao Vivo</span>
+                        <span id="hud-status-pill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">NORMAL</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5 mb-2 text-center">
+                        <div class="bg-slate-900/90 rounded-lg py-1.5 px-1 border border-slate-800">
+                            <p class="text-[9px] text-slate-400">R</p>
+                            <p id="hud-curr-r" class="text-xs font-extrabold text-cyan-400">11.4 A</p>
+                        </div>
+                        <div class="bg-slate-900/90 rounded-lg py-1.5 px-1 border border-slate-800">
+                            <p class="text-[9px] text-slate-400">S</p>
+                            <p id="hud-curr-s" class="text-xs font-extrabold text-cyan-400">11.2 A</p>
+                        </div>
+                        <div class="bg-slate-900/90 rounded-lg py-1.5 px-1 border border-slate-800">
+                            <p class="text-[9px] text-slate-400">T</p>
+                            <p id="hud-curr-t" class="text-xs font-extrabold text-cyan-400">11.5 A</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-1.5 text-center">
+                        <div class="bg-slate-900/90 rounded-lg py-1.5 px-1 border border-slate-800">
+                            <p class="text-[9px] text-slate-400">Temp. Carcaça</p>
+                            <p id="hud-temp" class="text-xs font-extrabold text-emerald-400">54.2 °C</p>
+                        </div>
+                        <div class="bg-slate-900/90 rounded-lg py-1.5 px-1 border border-slate-800">
+                            <p class="text-[9px] text-slate-400">Vibração RMS</p>
+                            <p id="hud-vib" class="text-xs font-extrabold text-white">1.82 mm/s</p>
+                        </div>
+                    </div>
+                    <div class="mt-2 pt-2 border-t border-slate-800 flex items-center justify-between text-[10px] text-slate-400">
+                        <span>FFT Embarcada (SPI)</span>
+                        <span class="font-bold text-cyan-400">1600 Hz</span>
+                    </div>
+                </div>
+
+                <!-- Dica de Navegação -->
+                <div class="pointer-events-none absolute bottom-4 right-4 z-10 hidden sm:flex items-center gap-3 px-3.5 py-2 rounded-xl bg-slate-950/75 border border-slate-800 text-[11px] text-slate-400 backdrop-blur-md">
+                    <span><i class="fa-solid fa-computer-mouse text-cyan-400 mr-1"></i> Arrastar: Girar</span>
+                    <span class="text-slate-700">|</span>
+                    <span><i class="fa-solid fa-magnifying-glass-plus text-cyan-400 mr-1"></i> Scroll: Zoom</span>
+                </div>
+            </div>
+
+            <!-- Barra Inferior: Hotspots / Legenda dos Sensores -->
+            <div class="px-4 sm:px-6 py-4 bg-slate-900/90 border-t border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex flex-wrap gap-2">
+                    <button data-focus="esp32" class="hotspot-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-200 transition-colors">
+                        <span class="inline-block w-2 h-2 rounded-full bg-cyan-400 mr-1.5"></span>ESP32-S3 / Painel
+                    </button>
+                    <button data-focus="sct013" class="hotspot-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-200 transition-colors">
+                        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 mr-1.5"></span>3x SCT-013-030 (R/S/T)
+                    </button>
+                    <button data-focus="adxl345" class="hotspot-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-200 transition-colors">
+                        <span class="inline-block w-2 h-2 rounded-full bg-amber-400 mr-1.5"></span>ADXL345 (Vibração SPI)
+                    </button>
+                    <button data-focus="ds18b20" class="hotspot-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-200 transition-colors">
+                        <span class="inline-block w-2 h-2 rounded-full bg-red-400 mr-1.5"></span>DS18B20 (Térmico)
+                    </button>
+                </div>
+                <p id="hotspot-desc" class="text-xs text-slate-400 md:text-right max-w-md">
+                    Clique em um componente ao lado para ver seu papel na arquitetura de monitoramento preditivo.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo de Produtos -->
+    <section id="produtos" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Hardware Modular Real</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-1">Componentes & Sensores</h2>
+                <p class="text-slate-400 mt-2 max-w-2xl">Todos os módulos utilizados no nó de aquisição para monitoramento elétrico, mecânico e térmico de motores trifásicos.</p>
+            </div>
+        </div>
+
+        <!-- Filtros de Categoria -->
+        <div id="category-filters" class="flex flex-wrap gap-2 mb-10">
+            <button data-category="Todos" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-cyan-500 text-slate-950 shadow-sm">
+                Todos
+            </button>
+            <button data-category="Processamento & IoT" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-400 hover:text-cyan-400">
+                Processamento & IoT
+            </button>
+            <button data-category="Elétrica" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-400 hover:text-cyan-400">
+                Elétrica
+            </button>
+            <button data-category="Vibração & FFT" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-400 hover:text-cyan-400">
+                Vibração & FFT
+            </button>
+            <button data-category="Térmico" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-400 hover:text-cyan-400">
+                Térmico
+            </button>
+            <button data-category="Gabinete & Acessórios" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-400 hover:text-cyan-400">
+                Gabinete & Acessórios
+            </button>
+        </div>
+
+        <!-- Grid de Produtos (Renderizado via JS) -->
+        <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </section>
+
+    <!-- Kits Industriais Prontos -->
+    <section id="kits" class="bg-slate-900/60 text-white py-16 md:py-24 relative overflow-hidden border-y border-slate-800">
+        <div class="absolute inset-0 bg-grid-pattern pointer-events-none opacity-40"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Prontos para Instalação</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold mt-2">Kits Industriais por Motor</h2>
+                <p class="text-slate-400 mt-3 text-base md:text-lg">Conjuntos completos baseados no custo real do projeto (R$ 280 a R$ 485/nó), com desconto progressivo por escala.</p>
+            </div>
+
+            <!-- Grid de Kits (Renderizado via JS) -->
+            <div id="kits-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch"></div>
+        </div>
+    </section>
+
+    <!-- Seção: Conectado ao Seu Aplicativo -->
+    <section id="integracao" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 max-w-3xl">
+            <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Fluxo Ponta a Ponta</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-1">Conectado ao Seu Aplicativo</h2>
+            <p class="text-slate-400 mt-2">O hardware PrediTech Industrial envia telemetria contínua via MQTT para o dashboard, alimentando o diagnóstico assistido e o registro de Ordens de Serviço (OS).</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <!-- Coluna Esquerda: Cenários Detectados + Guided Troubleshooting -->
+            <div class="lg:col-span-6 space-y-6">
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="bg-slate-900 border border-red-500/30 rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-red-400">Crítico</span>
+                            <i class="fa-solid fa-bolt text-red-400"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Falta de Fase S</h3>
+                        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Queda brusca de corrente na fase S detectada pelo SCT-013-030 com assimetria trifásica.</p>
+                    </div>
+                    <div class="bg-slate-900 border border-amber-500/30 rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Alerta</span>
+                            <i class="fa-solid fa-gauge-high text-amber-400"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Sobrecarga Mecânica</h3>
+                        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Elevação simultânea das correntes R/S/T acima da nominal acompanhada de aquecimento gradual.</p>
+                    </div>
+                    <div class="bg-slate-900 border border-amber-500/30 rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Alerta</span>
+                            <i class="fa-solid fa-wave-square text-amber-400"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Desbalanceamento (FFT 1X)</h3>
+                        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Aumento de vibração RMS e pico fundamental 1X (~30 Hz) captado pelo ADXL345 via SPI.</p>
+                    </div>
+                    <div class="bg-slate-900 border border-red-500/30 rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-red-400">Crítico</span>
+                            <i class="fa-solid fa-temperature-arrow-up text-red-400"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Superaquecimento</h3>
+                        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Leitura da sonda DS18B20 na carcaça ultrapassando o limite térmico de classe de isolação.</p>
+                    </div>
+                </div>
+
+                <!-- Checklist Interativo / Guided Troubleshooting -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center">
+                                <i class="fa-solid fa-list-check"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-white">Guided Troubleshooting & Baixa de OS</h3>
+                                <p class="text-[11px] text-slate-400">Checklist interativo vinculado ao diagnóstico</p>
+                            </div>
+                        </div>
+                        <span id="os-status-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">OS #1042 Aberta</span>
+                    </div>
+                    <div class="space-y-2.5 text-sm">
+                        <label class="flex items-center gap-3 p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 cursor-pointer">
+                            <input type="checkbox" class="os-check accent-cyan-400 w-4 h-4 rounded">
+                            <span class="text-slate-200">Inspecionar aperto dos bornes e disjuntor da Fase S</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 cursor-pointer">
+                            <input type="checkbox" class="os-check accent-cyan-400 w-4 h-4 rounded">
+                            <span class="text-slate-200">Validar alinhamento de acoplamento e folga do rotor</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 cursor-pointer">
+                            <input type="checkbox" class="os-check accent-cyan-400 w-4 h-4 rounded">
+                            <span class="text-slate-200">Confirmar normalização de temperatura e FFT pós-reparo</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coluna Direita: Preview do Payload JSON em Tempo Real -->
+            <div class="lg:col-span-6">
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+                    <div class="px-5 py-3.5 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                            <span class="ml-2 text-xs font-mono text-slate-400">broker.motorguard.local</span>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> MQTT Live
+                        </span>
+                    </div>
+                    <div class="p-5 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto bg-slate-950/60">
+                        <p class="text-slate-500 mb-3">// Tópico: planta/setor-a/motor-01/telemetria</p>
+<pre class="text-slate-200"><code>{
+  <span class="text-cyan-400">"node_id"</span>: <span class="text-emerald-400">"preditech-esp32s3-01"</span>,
+  <span class="text-cyan-400">"timestamp"</span>: <span class="text-emerald-400">"2026-12-29T13:55:00-03:00"</span>,
+  <span class="text-cyan-400">"electrical"</span>: {
+    <span class="text-cyan-400">"current_r_a"</span>: <span class="text-amber-300">11.42</span>,
+    <span class="text-cyan-400">"current_s_a"</span>: <span class="text-amber-300">11.28</span>,
+    <span class="text-cyan-400">"current_t_a"</span>: <span class="text-amber-300">11.51</span>,
+    <span class="text-cyan-400">"voltage_v"</span>: <span class="text-amber-300">221.4</span>
+  },
+  <span class="text-cyan-400">"mechanical"</span>: {
+    <span class="text-cyan-400">"vibration_rms_mms"</span>: <span class="text-amber-300">1.82</span>,
+    <span class="text-cyan-400">"fft_sample_rate_hz"</span>: <span class="text-amber-300">1600</span>,
+    <span class="text-cyan-400">"peak_1x_hz"</span>: <span class="text-amber-300">29.8</span>
+  },
+  <span class="text-cyan-400">"thermal"</span>: {
+    <span class="text-cyan-400">"casing_temp_c"</span>: <span class="text-amber-300">54.2</span>
+  },
+  <span class="text-cyan-400">"status"</span>: <span class="text-emerald-400">"NORMAL"</span>
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Contato Rápido -->
+    <section id="contato" class="py-16 md:py-20 bg-slate-900/50 border-t border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-slate-900 rounded-3xl p-8 md:p-12 shadow-xl border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="space-y-2 max-w-xl">
+                    <h3 class="text-2xl md:text-3xl font-extrabold text-white">Pronto para instrumentar seus motores?</h3>
+                    <p class="text-slate-400">Revise os nós e sensores selecionados no seu orçamento para simular o investimento completo da sua planta.</p>
+                </div>
+                <button onclick="openCart()" class="shrink-0 inline-flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-7 py-4 rounded-xl transition-all shadow-lg shadow-cyan-500/20 active:scale-95">
+                    <i class="fa-solid fa-file-signature"></i>
+                    Revisar Orçamento
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-slate-800">
+                <div class="md:col-span-2 space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center">
+                            <i class="fa-solid fa-wave-square text-slate-950"></i>
+                        </div>
+                        <span class="text-xl font-extrabold text-white tracking-tight">Predi<span class="text-cyan-400">Tech</span> Industrial</span>
+                    </div>
+                    <p class="text-sm text-slate-400 max-w-md leading-relaxed">
+                        Hardware modular e kits prontos para monitoramento preditivo e diagnóstico assistido de motores elétricos via ESP32-S3, FFT embarcada e MQTT.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Navegação</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#inicio" class="hover:text-cyan-400 transition-colors">Início</a></li>
+                        <li><a href="#produtos" class="hover:text-cyan-400 transition-colors">Hardware & Sensores</a></li>
+                        <li><a href="#kits" class="hover:text-cyan-400 transition-colors">Kits por Motor</a></li>
+                        <li><a href="#integracao" class="hover:text-cyan-400 transition-colors">Integração App</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Contato Comercial</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-cyan-400 w-4"></i> Barueri, SP - Brasil</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-phone text-cyan-400 w-4"></i> (11) 4000-0000</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-envelope text-cyan-400 w-4"></i> comercial@preditech.exemplo.com.br</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 PrediTech Industrial. Todos os direitos reservados.</p>
+                <p class="text-slate-400 font-medium">Prévia visual demonstrativa — valores e especificações ilustrativos.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Detalhes do Produto -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-slate-900 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-700 transform transition-all">
+            <div id="modal-content" class="p-6"></div>
+        </div>
+    </div>
+
+    <!-- Drawer Lateral do Carrinho / Orçamento -->
+    <div id="cart-backdrop" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-slate-900 border-l border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col text-white">
+        <div class="flex items-center justify-between px-6 py-5 border-b border-slate-800 bg-slate-950">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-clipboard-list text-cyan-400 text-lg"></i>
+                <h3 class="text-lg font-bold">Solicitação de Orçamento</h3>
+            </div>
+            <button id="close-cart-btn" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Lista de Itens -->
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4 bg-slate-900">
+            <!-- Preenchido via JS -->
+        </div>
+
+        <!-- Resumo e Formulário -->
+        <div class="border-t border-slate-800 bg-slate-950 p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <span class="text-sm font-medium text-slate-400">Subtotal estimado</span>
+                <span id="cart-subtotal" class="text-xl font-extrabold text-white">R$ 0,00</span>
+            </div>
+            <form id="quote-form" class="space-y-3">
+                <input type="text" required placeholder="Seu nome / Responsável" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                <input type="email" required placeholder="E-mail corporativo" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                <input type="text" required placeholder="Nome da Empresa / CNPJ" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                <button type="submit" id="submit-quote-btn" class="w-full bg-cyan-500 hover:bg-cyan-400 disabled:opacity-50 disabled:cursor-not-allowed text-slate-950 font-bold py-3.5 rounded-xl transition-all shadow-md active:scale-95">
+                    Solicitar Proposta Formal
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- Toast de Notificação -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl border border-slate-700 text-sm font-medium">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-message">Item adicionado ao orçamento!</span>
+    </div>
+
+    <script>
+        // Produtos Reais do Projeto (Nó de Monitoramento Preditivo)
+        const products = [
+            {
+                id: 'prod-esp32',
+                name: 'Módulo Central ESP32-S3 DevKitC-1',
+                category: 'Processamento & IoT',
+                price: 115.00,
+                icon: 'fa-microchip',
+                color: 'from-cyan-600 to-blue-700',
+                badgeColor: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30',
+                specs: ['Dual-core LX7 até 240 MHz', 'Wi-Fi / BLE nativos (MQTT)', 'Cálculo RMS e FFT embarcada'],
+                description: 'Unidade central de processamento responsável pela aquisição dos sensores, cálculo de RMS e FFT embarcada a 1600 Hz e publicação do payload JSON em tempo real via MQTT.'
+            },
+            {
+                id: 'prod-sct013',
+                name: 'Kit 3x Sensores de Corrente SCT-013-030',
+                category: 'Elétrica',
+                price: 165.00,
+                icon: 'fa-bolt',
+                color: 'from-emerald-600 to-teal-700',
+                badgeColor: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
+                specs: ['Medição não invasiva (Fases R/S/T)', 'Faixa de 0 a 30 A AC', 'Inclui circuito de offset 1,65 V'],
+                description: 'Conjunto com 3 transformadores de corrente tipo split-core para monitorar assimetrias trifásicas, falta de fase e sobrecarga mecânica sem interromper a alimentação.'
+            },
+            {
+                id: 'prod-zmpt101b',
+                name: 'Módulo de Tensão AC ZMPT101B',
+                category: 'Elétrica',
+                price: 38.00,
+                icon: 'fa-plug-circle-bolt',
+                color: 'from-sky-600 to-indigo-700',
+                badgeColor: 'bg-sky-500/15 text-sky-400 border-sky-500/30',
+                specs: ['Isolamento galvânico integrado', 'Alimentação 3,3 V (proteção ADC1)', 'Ajuste fino de ganho via trimpot'],
+                description: 'Transformador de tensão de alta precisão condicionado em 3,3 V para proteger a entrada ADC1 do ESP32-S3 durante a leitura da rede elétrica.'
+            },
+            {
+                id: 'prod-adxl345',
+                name: 'Acelerômetro MEMS ADXL345 (SPI)',
+                category: 'Vibração & FFT',
+                price: 49.00,
+                icon: 'fa-wave-square',
+                color: 'from-amber-500 to-orange-600',
+                badgeColor: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
+                specs: ['3 eixos até 3200 Hz via SPI', 'Vibração RMS e pico 1X (~30 Hz)', 'Fixação rígida para motores'],
+                description: 'Sensor digital MEMS configurado via barramento SPI para capturar com fidelidade a vibração RMS e identificar o pico fundamental 1X de desbalanceamento e folgas.'
+            },
+            {
+                id: 'prod-ds18b20',
+                name: 'Sonda de Temperatura DS18B20 (1-Wire)',
+                category: 'Térmico',
+                price: 29.00,
+                icon: 'fa-temperature-three-quarters',
+                color: 'from-red-500 to-rose-600',
+                badgeColor: 'bg-red-500/15 text-red-400 border-red-500/30',
+                specs: ['Precisão de ±0,5 °C', 'Encapsulamento inox para carcaça', 'Resistor pull-up 4,7 kΩ incluso'],
+                description: 'Sonda térmica digital blindada com protocolo 1-Wire para acompanhamento contínuo da temperatura superficial da carcaça do motor.'
+            },
+            {
+                id: 'prod-gabinete',
+                name: 'Gabinete Industrial Trilho DIN IP54',
+                category: 'Gabinete & Acessórios',
+                price: 89.00,
+                icon: 'fa-box',
+                color: 'from-slate-600 to-slate-800',
+                badgeColor: 'bg-slate-500/20 text-slate-300 border-slate-600',
+                specs: ['Grau de proteção IP54', 'Fixação padrão trilho DIN', 'Bornes de conexão rápida'],
+                description: 'Invólucro robusto para instalação em painéis elétricos industriais, protegendo o nó eletrônico contra poeira e respingos com manutenção simplificada.'
+            }
+        ];
+
+        // Kits Industriais alinhados ao custo real (R$ 280 a R$ 485 por nó completo)
+        const kits = [
+            {
+                id: 'kit-1no',
+                name: 'Kit 1 Nó (1 Motor / Bancada)',
+                price: 485.00,
+                unitLabel: 'R$ 485,00 / nó completo',
+                discount: 'Base de Projeto',
+                popular: false,
+                subtitle: 'Ideal para validação em bancada de testes ou instrumentação de um motor crítico.',
+                items: [
+                    '1x ESP32-S3 DevKitC-1 (MQTT / FFT)',
+                    '3x SCT-013-030 (R/S/T) + offset 1,65 V',
+                    '1x Módulo de Tensão ZMPT101B (3,3 V)',
+                    '1x Acelerômetro ADXL345 (SPI)',
+                    '1x Sonda DS18B20 + Pull-up 4,7 kΩ',
+                    '1x Gabinete Trilho DIN IP54'
+                ]
+            },
+            {
+                id: 'kit-3nos',
+                name: 'Kit Estação (3 Nós / 3 Motores)',
+                price: 1290.00,
+                unitLabel: 'R$ 430,00 / nó (Economia de R$ 165)',
+                discount: 'Mais Popular',
+                popular: true,
+                subtitle: 'Pronto para monitoramento independente de um setor via MQTT e Dashboard.',
+                items: [
+                    '3x Nós completos (ESP32-S3 + Sensores)',
+                    '9x SCT-013-030 + 3x ZMPT101B',
+                    '3x ADXL345 (SPI) + 3x DS18B20',
+                    '3x Gabinetes Trilho DIN IP54',
+                    'Tópicos MQTT pré-configurados por motor',
+                    'Acesso ao Guided Troubleshooting'
+                ]
+            },
+            {
+                id: 'kit-10nos',
+                name: 'Kit Planta Industrial (10 Nós)',
+                price: 3890.00,
+                unitLabel: 'R$ 389,00 / nó (Economia de R$ 960)',
+                discount: 'Melhor Custo / Nó',
+                popular: false,
+                subtitle: 'Escala para planta fabril com suporte prioritário e histórico de Ordens de Serviço.',
+                items: [
+                    '10x Nós completos prontos para painel',
+                    '30x SCT-013-030 + 10x ZMPT101B',
+                    '10x ADXL345 (SPI) + 10x DS18B20',
+                    '10x Gabinetes Trilho DIN IP54',
+                    'Integração ao histórico de OS no app',
+                    'Suporte técnico prioritário'
+                ]
+            }
+        ];
+
+        let cart = [];
+        let activeCategory = 'Todos';
+
+        // Formatar moeda BRL
+        const formatBRL = (value) => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+        // Renderizar Produtos
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const filtered = activeCategory === 'Todos'
+                ? products
+                : products.filter(p => p.category === activeCategory);
+
+            grid.innerHTML = filtered.map(product => `
+                <article class="bg-slate-900 rounded-2xl border border-slate-800 shadow-sm hover:border-cyan-500/50 hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden group">
+                    <div class="h-36 bg-gradient-to-br ${product.color} p-5 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute -right-5 -bottom-5 text-white/10 text-8xl pointer-events-none group-hover:scale-110 transition-transform">
+                            <i class="fa-solid ${product.icon}"></i>
+                        </div>
+                        <div class="flex items-start justify-between relative z-10">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-950/80 text-white backdrop-blur-sm">
+                                ${product.category}
+                            </span>
+                            <button onclick="openProductModal('${product.id}')" title="Ver detalhes" class="w-8 h-8 rounded-full bg-slate-950/40 hover:bg-slate-950/70 text-white flex items-center justify-center backdrop-blur-sm transition-colors">
+                                <i class="fa-solid fa-expand text-xs"></i>
+                            </button>
+                        </div>
+                        <div class="relative z-10 w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-white text-lg">
+                            <i class="fa-solid ${product.icon}"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-base font-bold text-white leading-snug">${product.name}</h3>
+                        <ul class="mt-4 space-y-2 text-xs text-slate-300 flex-1">
+                            ${product.specs.map(spec => `
+                                <li class="flex items-center gap-2">
+                                    <i class="fa-solid fa-check text-cyan-400 text-[10px]"></i>
+                                    <span>${spec}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                        <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between gap-3">
+                            <div>
+                                <p class="text-[10px] font-medium text-slate-500 uppercase tracking-wider">Unitário</p>
+                                <p class="text-xl font-extrabold text-white">${formatBRL(product.price)}</p>
+                            </div>
+                            <button onclick="addToCart('${product.id}', 'product')" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 border border-slate-700 hover:border-cyan-500 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition-all active:scale-95">
+                                <i class="fa-solid fa-plus"></i>
+                                Orçamento
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Renderizar Kits Industriais
+        function renderKits() {
+            const grid = document.getElementById('kits-grid');
+            grid.innerHTML = kits.map(kit => `
+                <div class="relative rounded-3xl p-7 flex flex-col transition-all duration-300 ${
+                    kit.popular
+                        ? 'bg-gradient-to-b from-slate-800/90 to-slate-950 border-2 border-cyan-400 shadow-2xl shadow-cyan-500/15 lg:-translate-y-2'
+                        : 'bg-slate-950/70 border border-slate-800 hover:border-slate-600'
+                }">
+                    ${kit.popular ? `
+                        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-cyan-400 text-slate-950 text-[11px] font-extrabold uppercase tracking-wider px-4 py-1 rounded-full shadow-lg">
+                            ${kit.discount}
+                        </div>
+                    ` : `
+                        <div class="mb-3">
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                                ${kit.discount}
+                            </span>
+                        </div>
+                    `}
+                    <h3 class="text-xl font-extrabold text-white ${kit.popular ? 'mt-2' : ''}">${kit.name}</h3>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">${kit.subtitle}</p>
+                    
+                    <div class="my-6 pb-5 border-b border-slate-800">
+                        <p class="text-3xl font-extrabold text-white">${formatBRL(kit.price)}</p>
+                        <p class="text-xs text-emerald-400 font-semibold mt-1">${kit.unitLabel}</p>
+                    </div>
+
+                    <ul class="space-y-2.5 text-sm text-slate-200 flex-1 mb-7">
+                        ${kit.items.map(item => `
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-cyan-400 mt-0.5 text-xs"></i>
+                                <span>${item}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+
+                    <button onclick="addToCart('${kit.id}', 'kit')" class="w-full py-3.5 rounded-xl font-bold text-sm transition-all active:scale-95 ${
+                        kit.popular
+                            ? 'bg-cyan-400 hover:bg-cyan-300 text-slate-950 shadow-lg shadow-cyan-500/20'
+                            : 'bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white'
+                    }">
+                        Adicionar Kit ao Orçamento
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Abrir Modal de Detalhes
+        function openProductModal(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+            const modal = document.getElementById('product-modal');
+            const content = document.getElementById('modal-content');
+            content.innerHTML = `
+                <div class="flex items-start justify-between mb-4">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold border ${product.badgeColor} mb-2">
+                            ${product.category}
+                        </span>
+                        <h3 class="text-xl font-extrabold text-white">${product.name}</h3>
+                    </div>
+                    <button onclick="closeProductModal()" class="p-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+                <p class="text-sm text-slate-300 leading-relaxed mb-5">${product.description}</p>
+                <div class="bg-slate-950 rounded-xl p-4 border border-slate-800 mb-6">
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Especificações Principais</p>
+                    <ul class="space-y-1.5 text-sm text-slate-200">
+                        ${product.specs.map(s => `<li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400 text-xs"></i> ${s}</li>`).join('')}
+                    </ul>
+                </div>
+                <div class="flex items-center justify-between gap-4">
+                    <div>
+                        <p class="text-xs text-slate-400">Valor unitário estimado</p>
+                        <p class="text-2xl font-extrabold text-white">${formatBRL(product.price)}</p>
+                    </div>
+                    <button onclick="addToCart('${product.id}', 'product'); closeProductModal();" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-6 py-3 rounded-xl transition-all">
+                        Adicionar ao Orçamento
+                    </button>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Funções do Carrinho de Orçamento
+        function addToCart(id, type) {
+            const source = type === 'kit' ? kits : products;
+            const item = source.find(x => x.id === id);
+            if (!item) return;
+
+            const existing = cart.find(c => c.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    id: item.id,
+                    name: item.name,
+                    price: item.price,
+                    type: type === 'kit' ? 'Kit Industrial' : item.category,
+                    qty: 1
+                });
+            }
+            updateCartUI();
+            showToast(`${item.name} adicionado!`);
+        }
+
+        function updateQty(id, delta) {
+            const item = cart.find(c => c.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(c => c.id !== id);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(c => c.id !== id);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+            const subtotal = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+
+            document.getElementById('cart-badge').textContent = totalItems;
+            document.getElementById('cart-subtotal').textContent = formatBRL(subtotal);
+
+            const container = document.getElementById('cart-items');
+            const submitBtn = document.getElementById('submit-quote-btn');
+
+            if (cart.length === 0) {
+                submitBtn.disabled = true;
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 text-slate-500">
+                        <i class="fa-solid fa-clipboard-list text-5xl mb-3 text-slate-700"></i>
+                        <p class="font-semibold text-slate-300">Seu orçamento está vazio</p>
+                        <p class="text-sm mt-1">Adicione sensores ou kits por motor para solicitar uma proposta.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            submitBtn.disabled = false;
+            container.innerHTML = cart.map(item => `
+                <div class="bg-slate-950 rounded-xl p-4 border border-slate-800 flex flex-col gap-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] font-semibold text-cyan-400 uppercase tracking-wide">${item.type}</span>
+                            <h4 class="text-sm font-bold text-white leading-snug">${item.name}</h4>
+                        </div>
+                        <button onclick="removeFromCart('${item.id}')" class="text-slate-500 hover:text-red-400 transition-colors p-1">
+                            <i class="fa-solid fa-trash-can text-sm"></i>
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-800">
+                        <div class="inline-flex items-center border border-slate-700 rounded-lg overflow-hidden">
+                            <button onclick="updateQty('${item.id}', -1)" class="px-2.5 py-1 text-slate-300 hover:bg-slate-800 font-bold">-</button>
+                            <span class="px-3 py-1 text-sm font-semibold text-white bg-slate-900">${item.qty}</span>
+                            <button onclick="updateQty('${item.id}', 1)" class="px-2.5 py-1 text-slate-300 hover:bg-slate-800 font-bold">+</button>
+                        </div>
+                        <span class="text-sm font-extrabold text-white">${formatBRL(item.price * item.qty)}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openCart() {
+            document.getElementById('cart-backdrop').classList.remove('hidden');
+            document.getElementById('cart-drawer').classList.remove('translate-x-full');
+        }
+
+        function closeCart() {
+            document.getElementById('cart-backdrop').classList.add('hidden');
+            document.getElementById('cart-drawer').classList.add('translate-x-full');
+        }
+
+        // Toast notification
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2600);
+        }
+
+        // Checklist interativo -> Atualiza status da OS
+        document.querySelectorAll('.os-check').forEach(chk => {
+            chk.addEventListener('change', () => {
+                const checks = [...document.querySelectorAll('.os-check')];
+                const allDone = checks.every(c => c.checked);
+                const badge = document.getElementById('os-status-badge');
+                if (allDone) {
+                    badge.textContent = 'OS #1042 Concluída';
+                    badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+                    showToast('Checklist finalizado! OS #1042 pronta para baixa.');
+                } else {
+                    badge.textContent = 'OS #1042 Aberta';
+                    badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30';
+                }
+            });
+        });
+
+        // Event Listeners
+        document.getElementById('open-cart-btn').addEventListener('click', openCart);
+        document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+        document.getElementById('cart-backdrop').addEventListener('click', closeCart);
+        document.getElementById('product-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'product-modal') closeProductModal();
+        });
+
+        // Menu Mobile
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Filtros de Categoria
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-cyan-500', 'text-slate-950', 'shadow-sm');
+                    b.classList.add('bg-slate-900', 'text-slate-300', 'border', 'border-slate-700');
+                });
+                btn.classList.add('bg-cyan-500', 'text-slate-950', 'shadow-sm');
+                btn.classList.remove('bg-slate-900', 'text-slate-300', 'border', 'border-slate-700');
+                activeCategory = btn.dataset.category;
+                renderProducts();
+            });
+        });
+
+        // Envio simulado de orçamento
+        document.getElementById('quote-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (cart.length === 0) return;
+            cart = [];
+            updateCartUI();
+            e.target.reset();
+            closeCart();
+            showToast('Proposta solicitada! (Simulação de prévia)');
+        });
+
+        // Inicialização
+        renderProducts();
+        renderKits();
+        updateCartUI();
+
+        // ==========================================================
+        // SIMULAÇÃO 3D INTERATIVA (THREE.JS) — PRODUTO & MÁQUINA
+        // ==========================================================
+        (function initPrediTech3D() {
+            const container = document.getElementById('three-viewport');
+            const fallback = document.getElementById('webgl-fallback');
+            if (!container || typeof THREE === 'undefined') {
+                if (fallback) { fallback.classList.remove('hidden'); fallback.classList.add('flex'); }
+                return;
+            }
+
+            let renderer;
+            try {
+                renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            } catch (err) {
+                if (fallback) { fallback.classList.remove('hidden'); fallback.classList.add('flex'); }
+                return;
+            }
+
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.shadowMap.enabled = true;
+            container.appendChild(renderer.domElement);
+
+            const scene = new THREE.Scene();
+
+            const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
+            camera.position.set(5.2, 3.6, 6.2);
+
+            const controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.06;
+            controls.minDistance = 2.6;
+            controls.maxDistance = 16;
+            controls.maxPolarAngle = Math.PI / 2 + 0.12;
+
+            // Iluminação Industrial
+            const ambientLight = new THREE.AmbientLight(0xcbd5e1, 0.75);
+            scene.add(ambientLight);
+
+            const keyLight = new THREE.DirectionalLight(0xffffff, 1.15);
+            keyLight.position.set(6, 9, 6);
+            keyLight.castShadow = true;
+            scene.add(keyLight);
+
+            const cyanRim = new THREE.DirectionalLight(0x22d3ee, 0.55);
+            cyanRim.position.set(-7, 4, -5);
+            scene.add(cyanRim);
+
+            const warmFill = new THREE.PointLight(0x10b981, 0.45, 20);
+            warmFill.position.set(2, 2, 4);
+            scene.add(warmFill);
+
+            // Grid de piso sutil
+            const grid = new THREE.GridHelper(18, 24, 0x1e293b, 0x0f172a);
+            grid.position.y = -1.6;
+            scene.add(grid);
+
+            // Materiais reutilizáveis
+            const matDarkMetal = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.75, roughness: 0.35 });
+            const matSteel = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.85, roughness: 0.25 });
+            const matPCB = new THREE.MeshStandardMaterial({ color: 0x065f46, metalness: 0.2, roughness: 0.65 });
+            const matLid = new THREE.MeshStandardMaterial({ color: 0x334155, transparent: true, opacity: 0.42, metalness: 0.3, roughness: 0.2 });
+            const matCyanLED = new THREE.MeshBasicMaterial({ color: 0x22d3ee });
+            const matGreenLED = new THREE.MeshBasicMaterial({ color: 0x10b981 });
+            const matAlertLED = new THREE.MeshBasicMaterial({ color: 0x10b981 });
+            const matMotorBody = new THREE.MeshStandardMaterial({ color: 0x0f2942, metalness: 0.65, roughness: 0.42, emissive: 0x000000, emissiveIntensity: 0 });
+            const matClamp = new THREE.MeshStandardMaterial({ color: 0x0284c7, metalness: 0.3, roughness: 0.5, emissive: 0x000000, emissiveIntensity: 0 });
+            const matADXL = new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.4, roughness: 0.4, emissive: 0x000000, emissiveIntensity: 0 });
+            const matDS18 = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.9, roughness: 0.2, emissive: 0x000000, emissiveIntensity: 0 });
+
+            // ==========================================
+            // GRUPO 1: PRODUTO INDIVIDUAL (Nó PrediTech)
+            // ==========================================
+            const nodeGroup = new THREE.Group();
+            scene.add(nodeGroup);
+
+            // Base do gabinete IP54 trilho DIN
+            const baseBox = new THREE.Mesh(new THREE.BoxGeometry(2.8, 2.0, 0.7), matDarkMetal);
+            nodeGroup.add(baseBox);
+
+            // Trilho DIN traseiro
+            const dinRail = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.45, 0.14), matSteel);
+            dinRail.position.set(0, 0, -0.42);
+            nodeGroup.add(dinRail);
+
+            // PCB Interna
+            const pcbGroup = new THREE.Group();
+            const pcbBoard = new THREE.Mesh(new THREE.BoxGeometry(2.45, 1.65, 0.08), matPCB);
+            pcbGroup.add(pcbBoard);
+
+            // Chip ESP32-S3
+            const espChip = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.68, 0.12), matSteel);
+            espChip.position.set(-0.35, 0.18, 0.08);
+            pcbGroup.add(espChip);
+
+            // Módulo ZMPT101B
+            const zmptMod = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.75, 0.28), new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.5 }));
+            zmptMod.position.set(0.68, 0.15, 0.16);
+            pcbGroup.add(zmptMod);
+
+            // Bornes inferiores
+            const terminals = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.28, 0.24), new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.6 }));
+            terminals.position.set(0, -0.62, 0.14);
+            pcbGroup.add(terminals);
+
+            // LEDs de status
+            const led1 = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 12), matGreenLED);
+            led1.position.set(-0.92, 0.58, 0.09);
+            const led2 = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 12), matCyanLED);
+            led2.position.set(-0.72, 0.58, 0.09);
+            pcbGroup.add(led1, led2);
+
+            pcbGroup.position.set(0, 0, 0.22);
+            nodeGroup.add(pcbGroup);
+
+            // Tampa translúcida IP54
+            const lidMesh = new THREE.Mesh(new THREE.BoxGeometry(2.86, 2.06, 0.42), matLid);
+            lidMesh.position.set(0, 0, 0.52);
+            nodeGroup.add(lidMesh);
+
+            // Sensores externos conectados (3x SCT-013, ADXL345, DS18B20)
+            const extSensorsGroup = new THREE.Group();
+            const clampColors = [0xef4444, 0xf59e0b, 0x0ea5e9];
+            for (let i = 0; i < 3; i++) {
+                const clamp = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.09, 12, 24), new THREE.MeshStandardMaterial({ color: clampColors[i], roughness: 0.45 }));
+                clamp.position.set(-1.35 + i * 0.72, -1.75, 0.2);
+                extSensorsGroup.add(clamp);
+
+                const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.78, 8), matDarkMetal);
+                wire.position.set(-1.35 + i * 0.72, -1.25, 0.2);
+                extSensorsGroup.add(wire);
+            }
+
+            // Pod ADXL345
+            const adxlPod = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.42, 0.22), matADXL);
+            adxlPod.position.set(1.15, -1.75, 0.2);
+            extSensorsGroup.add(adxlPod);
+            const adxlWire = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.78, 8), matDarkMetal);
+            adxlWire.position.set(1.15, -1.25, 0.2);
+            extSensorsGroup.add(adxlWire);
+
+            // Sonda DS18B20
+            const dsProbe = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.65, 16), matDS18);
+            dsProbe.rotation.z = Math.PI / 2;
+            dsProbe.position.set(1.85, -1.75, 0.2);
+            extSensorsGroup.add(dsProbe);
+            nodeGroup.add(extSensorsGroup);
+
+            nodeGroup.position.set(0, 0.2, 0);
+
+            // ==========================================
+            // GRUPO 2: APLICADO NA MÁQUINA INDUSTRIAL
+            // ==========================================
+            const machineGroup = new THREE.Group();
+            machineGroup.visible = false;
+            scene.add(machineGroup);
+
+            // Subgrupo vibratório do motor
+            const motorSubGroup = new THREE.Group();
+            motorSubGroup.position.set(-1.2, -0.35, 0);
+            machineGroup.add(motorSubGroup);
+
+            // Base de concreto/aço do motor
+            const motorBase = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.25, 2.2), matDarkMetal);
+            motorBase.position.set(0, -1.12, 0);
+            motorSubGroup.add(motorBase);
+
+            // Pés do motor
+            const footL = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.25, 0.35), matMotorBody);
+            footL.position.set(0, -0.88, 0.72);
+            const footR = footL.clone();
+            footR.position.z = -0.72;
+            motorSubGroup.add(footL, footR);
+
+            // Carcaça cilíndrica do motor
+            const motorHousing = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 2.2, 32), matMotorBody);
+            motorHousing.rotation.z = Math.PI / 2;
+            motorSubGroup.add(motorHousing);
+
+            // Aletas de refrigeração
+            for (let i = 0; i < 8; i++) {
+                const fin = new THREE.Mesh(new THREE.CylinderGeometry(1.04, 1.04, 0.08, 32), matMotorBody);
+                fin.rotation.z = Math.PI / 2;
+                fin.position.x = -0.85 + i * 0.24;
+                motorSubGroup.add(fin);
+            }
+
+            // Tampa do ventilador traseiro
+            const fanCover = new THREE.Mesh(new THREE.CylinderGeometry(0.98, 0.98, 0.55, 24), matDarkMetal);
+            fanCover.rotation.z = Math.PI / 2;
+            fanCover.position.x = -1.25;
+            motorSubGroup.add(fanCover);
+
+            // Caixa de ligação superior
+            const termBox = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.42, 0.75), matDarkMetal);
+            termBox.position.set(-0.2, 1.1, 0);
+            motorSubGroup.add(termBox);
+
+            // Eixo e Acoplamento giratório
+            const shaftGroup = new THREE.Group();
+            shaftGroup.position.set(1.45, 0, 0);
+            const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 1.1, 20), matSteel);
+            shaft.rotation.z = Math.PI / 2;
+            shaftGroup.add(shaft);
+            const coupling = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.35, 12), matSteel);
+            coupling.rotation.z = Math.PI / 2;
+            coupling.position.x = 0.25;
+            shaftGroup.add(coupling);
+            motorSubGroup.add(shaftGroup);
+
+            // Sensor ADXL345 montado na carcaça
+            const mountedADXL = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.22, 0.34), matADXL);
+            mountedADXL.position.set(0.55, 0.98, 0.35);
+            motorSubGroup.add(mountedADXL);
+
+            // Halo de alerta de vibração
+            const vibHalo = new THREE.Mesh(new THREE.RingGeometry(0.28, 0.44, 24), new THREE.MeshBasicMaterial({ color: 0xf59e0b, side: THREE.DoubleSide, transparent: true, opacity: 0 }));
+            vibHalo.rotation.x = -Math.PI / 2;
+            vibHalo.position.set(0.55, 1.12, 0.35);
+            motorSubGroup.add(vibHalo);
+
+            // Sonda térmica DS18B20 na carcaça
+            const mountedDS18 = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.55, 12), matDS18);
+            mountedDS18.position.set(-0.15, 0.85, 0.78);
+            mountedDS18.rotation.x = 0.6;
+            motorSubGroup.add(mountedDS18);
+
+            // Painel elétrico ao lado direito
+            const panelGroup = new THREE.Group();
+            panelGroup.position.set(2.35, -0.1, -0.2);
+            const panelBox = new THREE.Mesh(new THREE.BoxGeometry(1.75, 2.55, 0.75), new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.6, roughness: 0.4 }));
+            panelGroup.add(panelBox);
+
+            // Nó PrediTech montado no painel
+            const panelNode = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.72, 0.25), matDarkMetal);
+            panelNode.position.set(0, 0.45, 0.45);
+            panelGroup.add(panelNode);
+
+            const panelStatusLED = new THREE.Mesh(new THREE.SphereGeometry(0.065, 12, 12), matAlertLED);
+            panelStatusLED.position.set(-0.28, 0.62, 0.59);
+            panelGroup.add(panelStatusLED);
+            machineGroup.add(panelGroup);
+
+            // 3 Cabos trifásicos R/S/T com alicates SCT-013
+            const cableColors = [0xef4444, 0xf59e0b, 0x0ea5e9];
+            for (let i = 0; i < 3; i++) {
+                const curve = new THREE.CatmullRomCurve3([
+                    new THREE.Vector3(-1.4, 0.75, -0.18 + i * 0.18),
+                    new THREE.Vector3(0.4, 1.05 + i * 0.04, -0.18 + i * 0.18),
+                    new THREE.Vector3(1.6, 0.3, -0.18 + i * 0.18)
+                ]);
+                const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 20, 0.045, 8, false), new THREE.MeshStandardMaterial({ color: cableColors[i] }));
+                machineGroup.add(tube);
+
+                const mClamp = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.045, 10, 18), matClamp);
+                mClamp.rotation.y = Math.PI / 2;
+                mClamp.position.set(0.65, 0.96 + i * 0.04, -0.18 + i * 0.18);
+                machineGroup.add(mClamp);
+            }
+
+            // Estado da Simulação
+            let currentMode = 'node'; // 'node' | 'machine'
+            let isExploded = false;
+            let currentScenario = 'normal'; // 'normal' | 'vibration' | 'overheat' | 'overload'
+
+            // Atualizar HUD de telemetria
+            function updateHUD(scenario) {
+                const pill = document.getElementById('hud-status-pill');
+                const r = document.getElementById('hud-curr-r');
+                const s = document.getElementById('hud-curr-s');
+                const t = document.getElementById('hud-curr-t');
+                const temp = document.getElementById('hud-temp');
+                const vib = document.getElementById('hud-vib');
+
+                if (scenario === 'normal') {
+                    pill.textContent = 'NORMAL';
+                    pill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+                    r.textContent = '11.4 A'; s.textContent = '11.2 A'; t.textContent = '11.5 A';
+                    temp.textContent = '54.2 °C'; temp.className = 'text-xs font-extrabold text-emerald-400';
+                    vib.textContent = '1.82 mm/s'; vib.className = 'text-xs font-extrabold text-white';
+                } else if (scenario === 'vibration') {
+                    pill.textContent = 'ALERTA FFT';
+                    pill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30';
+                    r.textContent = '12.1 A'; s.textContent = '11.9 A'; t.textContent = '12.3 A';
+                    temp.textContent = '62.8 °C'; temp.className = 'text-xs font-extrabold text-amber-400';
+                    vib.textContent = '8.45 mm/s'; vib.className = 'text-xs font-extrabold text-amber-400';
+                } else if (scenario === 'overheat') {
+                    pill.textContent = 'CRÍTICO';
+                    pill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-500/15 text-red-400 border border-red-500/30';
+                    r.textContent = '13.8 A'; s.textContent = '13.6 A'; t.textContent = '13.9 A';
+                    temp.textContent = '96.4 °C'; temp.className = 'text-xs font-extrabold text-red-400';
+                    vib.textContent = '2.40 mm/s'; vib.className = 'text-xs font-extrabold text-white';
+                } else if (scenario === 'overload') {
+                    pill.textContent = 'FALTA FASE';
+                    pill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/15 text-orange-400 border border-orange-500/30';
+                    r.textContent = '19.8 A'; s.textContent = '0.3 A'; t.textContent = '20.1 A';
+                    temp.textContent = '79.5 °C'; temp.className = 'text-xs font-extrabold text-orange-400';
+                    vib.textContent = '4.92 mm/s'; vib.className = 'text-xs font-extrabold text-amber-400';
+                }
+            }
+
+            // Alternar Abas 3D
+            const tabNode = document.getElementById('tab-3d-node');
+            const tabMachine = document.getElementById('tab-3d-machine');
+            const barNode = document.getElementById('controls-node-bar');
+            const barMachine = document.getElementById('controls-machine-bar');
+
+            function switchMode(mode) {
+                currentMode = mode;
+                if (mode === 'node') {
+                    nodeGroup.visible = true;
+                    machineGroup.visible = false;
+                    tabNode.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-cyan-500 text-slate-950 shadow-sm';
+                    tabMachine.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white';
+                    barNode.classList.remove('hidden');
+                    barNode.classList.add('flex');
+                    barMachine.classList.add('hidden');
+                    barMachine.classList.remove('flex');
+                    camera.position.set(4.5, 2.8, 5.4);
+                    controls.target.set(0, 0, 0);
+                } else {
+                    nodeGroup.visible = false;
+                    machineGroup.visible = true;
+                    tabMachine.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-cyan-500 text-slate-950 shadow-sm';
+                    tabNode.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white';
+                    barMachine.classList.remove('hidden');
+                    barMachine.classList.add('flex');
+                    barNode.classList.add('hidden');
+                    barNode.classList.remove('flex');
+                    camera.position.set(1.2, 2.8, 7.6);
+                    controls.target.set(0.2, 0, 0);
+                }
+                controls.update();
+            }
+
+            tabNode.addEventListener('click', () => switchMode('node'));
+            tabMachine.addEventListener('click', () => switchMode('machine'));
+
+            // Explodir / Montar Vista
+            const btnExplode = document.getElementById('btn-toggle-explode');
+            btnExplode.addEventListener('click', () => {
+                isExploded = !isExploded;
+                btnExplode.querySelector('span').textContent = isExploded ? 'Montar Vista' : 'Explodir Vista';
+            });
+
+            // Resetar Câmera
+            document.getElementById('btn-reset-camera').addEventListener('click', () => {
+                switchMode(currentMode);
+            });
+
+            // Botões de Cenário
+            document.querySelectorAll('.scenario-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentScenario = btn.dataset.scenario;
+                    updateHUD(currentScenario);
+                    document.querySelectorAll('.scenario-btn').forEach(b => {
+                        b.className = 'scenario-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-slate-800 text-slate-300 border border-slate-700 hover:border-cyan-400';
+                    });
+                    if (currentScenario === 'normal') {
+                        btn.className = 'scenario-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-emerald-500/20 text-emerald-400 border border-emerald-500/50';
+                    } else if (currentScenario === 'vibration') {
+                        btn.className = 'scenario-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-amber-500/20 text-amber-400 border border-amber-500/50';
+                    } else if (currentScenario === 'overheat') {
+                        btn.className = 'scenario-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-red-500/20 text-red-400 border border-red-500/50';
+                    } else {
+                        btn.className = 'scenario-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-orange-500/20 text-orange-400 border border-orange-500/50';
+                    }
+                });
+            });
+
+            // Legenda / Hotspots interativos
+            const hotspotDesc = document.getElementById('hotspot-desc');
+            const hotspotTexts = {
+                esp32: 'ESP32-S3 DevKitC-1: processa RMS e FFT a 1600 Hz e publica o payload JSON via MQTT para o dashboard.',
+                sct013: '3x SCT-013-030: medição não invasiva nas fases R, S e T com detecção imediata de assimetria e falta de fase.',
+                adxl345: 'ADXL345 via SPI: fixado na carcaça para captar vibração RMS e pico fundamental 1X de desbalanceamento.',
+                ds18b20: 'DS18B20 1-Wire: sonda blindada para monitoramento térmico contínuo da carcaça do motor.'
+            };
+            document.querySelectorAll('.hotspot-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const key = btn.dataset.focus;
+                    hotspotDesc.textContent = hotspotTexts[key] || '';
+                    if (currentMode === 'machine') {
+                        if (key === 'esp32') controls.target.set(2.35, 0.2, 0);
+                        if (key === 'sct013') controls.target.set(0.65, 0.9, 0);
+                        if (key === 'adxl345') controls.target.set(-0.65, 0.65, 0.35);
+                        if (key === 'ds18b20') controls.target.set(-1.35, 0.45, 0.78);
+                    }
+                });
+            });
+
+            // Responsividade do Canvas
+            window.addEventListener('resize', () => {
+                const w = container.clientWidth;
+                const h = container.clientHeight;
+                if (w === 0 || h === 0) return;
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+                renderer.setSize(w, h);
+            });
+
+            // Loop de Animação
+            const clock = new THREE.Clock();
+            function animate() {
+                requestAnimationFrame(animate);
+                const t = clock.getElapsedTime();
+
+                // Animação suave de explosão do nó individual
+                const targetLidZ = isExploded ? 1.55 : 0.52;
+                const targetPcbZ = isExploded ? 0.85 : 0.22;
+                const targetExtY = isExploded ? -0.45 : 0;
+                lidMesh.position.z += (targetLidZ - lidMesh.position.z) * 0.08;
+                pcbGroup.position.z += (targetPcbZ - pcbGroup.position.z) * 0.08;
+                extSensorsGroup.position.y += (targetExtY - extSensorsGroup.position.y) * 0.08;
+
+                // Piscar LEDs de status
+                matCyanLED.color.setHex(Math.sin(t * 5) > 0 ? 0x22d3ee : 0x0e7490);
+
+                // Rotação contínua do eixo do motor
+                shaftGroup.rotation.x += currentScenario === 'overload' ? 0.08 : 0.16;
+
+                // Reset de emissive base
+                const pulse = 0.5 + 0.5 * Math.sin(t * 8);
+                motorSubGroup.position.set(-1.2, -0.35, 0);
+                vibHalo.material.opacity = 0;
+                matMotorBody.emissive.setHex(0x000000);
+                matMotorBody.emissiveIntensity = 0;
+                matClamp.emissive.setHex(0x000000);
+                matClamp.emissiveIntensity = 0;
+                matADXL.emissive.setHex(0x000000);
+                matADXL.emissiveIntensity = 0;
+                matDS18.emissive.setHex(0x000000);
+                matDS18.emissiveIntensity = 0;
+                matAlertLED.color.setHex(0x10b981);
+
+                // Efeitos visuais por cenário na Máquina Industrial
+                if (currentMode === 'machine') {
+                    if (currentScenario === 'vibration') {
+                        motorSubGroup.position.y = -0.35 + Math.sin(t * 55) * 0.032;
+                        motorSubGroup.position.z = Math.cos(t * 48) * 0.024;
+                        vibHalo.material.opacity = 0.35 + pulse * 0.55;
+                        vibHalo.scale.setScalar(0.9 + pulse * 0.45);
+                        matADXL.emissive.setHex(0xf59e0b);
+                        matADXL.emissiveIntensity = 0.4 + pulse * 0.7;
+                        matAlertLED.color.setHex(pulse > 0.4 ? 0xf59e0b : 0x78350f);
+                    } else if (currentScenario === 'overheat') {
+                        matMotorBody.emissive.setHex(0xdc2626);
+                        matMotorBody.emissiveIntensity = 0.25 + pulse * 0.45;
+                        matDS18.emissive.setHex(0xef4444);
+                        matDS18.emissiveIntensity = 0.5 + pulse * 0.8;
+                        matAlertLED.color.setHex(pulse > 0.3 ? 0xef4444 : 0x7f1d1d);
+                    } else if (currentScenario === 'overload') {
+                        matClamp.emissive.setHex(0xf97316);
+                        matClamp.emissiveIntensity = 0.45 + pulse * 0.8;
+                        matAlertLED.color.setHex(pulse > 0.35 ? 0xf97316 : 0x7c2d12);
+                    }
+                }
+
+                controls.update();
+                renderer.render(scene, camera);
+            }
+            animate();
+        })();
+    </script>
+</body>
+</html>
